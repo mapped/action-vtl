@@ -620,6 +620,52 @@ test('commits in other branch', async () => {
   expect(createTagMock.mock.calls.length).toBe(0);
 });
 
+test.each([
+  {branch: 'main-foo', releasesBranch: 'main'},
+  {branch: 'mainline', releasesBranch: 'main'},
+  {branch: 'main/hotfix', releasesBranch: 'main'},
+  {branch: 'release-1', releasesBranch: 'release.1'},
+])(
+  'no release on $branch when the releases branch is $releasesBranch',
+  async ({branch, releasesBranch}) => {
+    tags = [{name: 'v3.5.9', sha: '0869c0d9638268ffbd1e03974ab0cdd07070c010'}];
+    commits = [
+      {message: 'fix: Color glitch', sha: 'a8cb3d0eae1f1a064896493f4cf63dafc17bafcf'},
+      {message: 'feat: Previous release commit', sha: '0869c0d9638268ffbd1e03974ab0cdd07070c010'},
+    ];
+
+    const res = await CreateReleaseTag(
+      generateContext(branch),
+      'token',
+      releasesBranch,
+      '1.0.0',
+      false,
+    );
+
+    expect(res.createdReleaseTag).toBeNull();
+    expect(createTagMock).not.toHaveBeenCalled();
+  },
+);
+
+test('create a release on a releases branch with a slash and a dot', async () => {
+  tags = [{name: 'v3.5.9', sha: '0869c0d9638268ffbd1e03974ab0cdd07070c010'}];
+  commits = [
+    {message: 'fix: Color glitch', sha: 'a8cb3d0eae1f1a064896493f4cf63dafc17bafcf'},
+    {message: 'feat: Previous release commit', sha: '0869c0d9638268ffbd1e03974ab0cdd07070c010'},
+  ];
+
+  const res = await CreateReleaseTag(
+    generateContext('release/1.x'),
+    'token',
+    'release/1.x',
+    '1.0.0',
+    false,
+  );
+
+  expect(res.createdReleaseTag?.toString()).toBe('v3.5.10');
+  expect(createTagMock.mock.calls[0][0]).toBe('v3.5.10');
+});
+
 test('github api returns already exists error while creating tag', async () => {
   const baseVer = '1.0.0';
 

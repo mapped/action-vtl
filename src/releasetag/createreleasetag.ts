@@ -84,10 +84,9 @@ export async function CreateReleaseTag(
     return res;
   }
 
-  const branchRegExp = new RegExp(`refs/heads/${releasesBranch}`);
-
-  // Tagging is allowed only for one selected branch (usually main branch)
-  if (!branchRegExp.test(context.ref)) {
+  // Tagging is allowed only for one selected branch (usually main branch). The name is compared
+  // exactly, not as a pattern: `main` must not match `main-foo`.
+  if (context.ref !== `refs/heads/${releasesBranch}`) {
     return res;
   }
 
