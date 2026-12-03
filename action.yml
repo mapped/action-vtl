@@ -31,7 +31,7 @@ inputs:
     required: false
     default: 'VERSION'
   releasesBranch:
-    description: 'Branch where automatic releases should be created. Set to empty string to deactivate releases creation'
+    description: 'Branch where automatic releases should be created, matched by its exact name (main does not match main-foo). Set to empty string to deactivate releases creation'
     required: false
     default: 'main'
   forcePatchIncrementIfNoChanges:

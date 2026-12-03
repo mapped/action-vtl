@@ -36,7 +36,7 @@ A scope in neither list counts as product and is reported as a warning; a scope 
 a tooling list every `feat` bumps the minor version, as before. The workflow must check out the repository before this
 action runs, so that the lists can be read.
 
-**NOTE**: Tags are only created in `main` branch. So if you work in a separate branch it will NOT create any release until you merge the changes into `main`.
+**NOTE**: Tags are only created in the `main` branch (or the exact branch named by `releasesBranch`). So if you work in a separate branch it will NOT create any release until you merge the changes into `main`.
 
 **NOTE**: If you want tags to be created on every build even if there is no any change detected from previous release then set `forcePatchIncrementIfNoChanges: true` parameter.
 
@@ -125,7 +125,7 @@ The following inputs can be passed to this action as `step.with` keys:
 | `prereleasePrefix`               | String | The <pre-release> prefix on an untagged run. (default `rc`)                                                                                                                                                        |
 | `tagPrefix`                      | String | Prefix GitHub tag names with a string of your choice.                                                                                                                                                              |
 | `versionFile`                    | String | A filename where the full SEMVER and commit SHA will be written. Set to empty string if you do not want a version file to be created. (default `VERSION`)                                                          |
-| `releasesBranch`                 | String | Branch where automatic releases should be created. Set to empty string to deactivate releases creation. (default `main`)                                                                                           |
+| `releasesBranch`                 | String | Branch where automatic releases should be created, matched by its exact name (`main` does not match `main-foo`). Set to empty string to deactivate releases creation. (default `main`)                             |
 | `forcePatchIncrementIfNoChanges` | String | Forces to increment patch if no changes were made since the last release. (default ``)                                                                                                                             |
 | `dockerPlatformSuffix`           | String | Adds a suffix to the docker tag to identify the platform that can be referenced by a composit manifest. (default ``)                                                                                               |
 | `toolingScopesFile`              | String | Scopes that only serve development, one per line; a `feat` with only these scopes bumps the patch version (see "Product and tooling scopes"). Empty turns it off. (default `.github/release-notes-tooling-scopes`) |
